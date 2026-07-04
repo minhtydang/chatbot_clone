@@ -1,0 +1,17 @@
+.env
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+data/raw/
+data/markdown/
+data/articles/
+data/chunks/
+data/chroma_db/
+data/state.json
+data/last_run.json
+logs/*
+!logs/.gitkeep
+screenshots/*.png
+!screenshots/.gitkeep
+.pytest_cache/
