@@ -50,8 +50,6 @@ The container runs once, logs `added`, `updated`, `skipped`, upload counts, writ
 
 Deploy as a Docker cron job on Render/Railway/Fly/DigitalOcean. Schedule: `0 2 * * *`. Add cloud env vars from `.env`.
 
-Logs: TODO add deployed job log URL.
-
 ## Assistant test
 
 Ask in terminal:

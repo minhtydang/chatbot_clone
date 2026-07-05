@@ -1,0 +1,15 @@
+.env
+.git
+.agents
+.codex
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+data/
+logs/*
+!logs/.gitkeep
+screenshots/*.png
+!screenshots/assistant-youtube-answer.png
+Dockerfile

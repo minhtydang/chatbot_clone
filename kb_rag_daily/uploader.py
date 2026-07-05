@@ -2,23 +2,44 @@ from __future__ import annotations
 
 import logging
 import os
+import shutil
 import time
 import warnings
 from pathlib import Path
 from typing import Any
 
+os.environ.setdefault("ANONYMIZED_TELEMETRY", "False")
+os.environ.setdefault("CHROMA_TELEMETRY", "False")
+
 import chromadb
+from chromadb.config import Settings
 
 warnings.simplefilter("ignore", FutureWarning)
 import google.generativeai as genai
 
 
 def init_chroma_collection(chroma_db_dir: str) -> chromadb.Collection:
-    client = chromadb.PersistentClient(path=chroma_db_dir)
-    collection = client.get_or_create_collection(
-        name="optisigns_kb",
-        metadata={"hnsw:space": "cosine"},
-    )
+    db_path = Path(chroma_db_dir)
+
+    def get_collection() -> chromadb.Collection:
+        client = chromadb.PersistentClient(
+            path=str(db_path),
+            settings=Settings(anonymized_telemetry=False),
+        )
+        return client.get_or_create_collection(
+            name="optisigns_kb",
+            metadata={"hnsw:space": "cosine"},
+        )
+
+    try:
+        collection = get_collection()
+    except KeyError as exc:
+        if str(exc) != "'_type'":
+            raise
+        logging.warning("Chroma DB schema is incompatible; resetting generated DB at %s", db_path)
+        shutil.rmtree(db_path, ignore_errors=True)
+        collection = get_collection()
+
     logging.info("Initialized Chroma collection: optisigns_kb at %s", chroma_db_dir)
     return collection
 

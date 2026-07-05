@@ -13,5 +13,6 @@ data/last_run.json
 logs/*
 !logs/.gitkeep
 screenshots/*.png
+!screenshots/assistant-youtube-answer.png
 !screenshots/.gitkeep
 .pytest_cache/
